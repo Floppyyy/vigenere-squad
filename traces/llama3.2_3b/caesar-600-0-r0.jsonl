@@ -1,0 +1,12 @@
+{"i": 0, "agent": "classifieur", "kind": "tool_call", "tool": "indice_coincidence", "args": {}, "result": {"n": 600, "ic": 0.0773}}
+{"i": 1, "agent": "classifieur", "kind": "tool_call", "tool": "frequences", "args": {}, "result": {"top_letters_percent": [["H", 16.3], ["D", 10.8], ["L", 8.0], ["Q", 7.7], ["W", 7.5], ["V", 7.2]]}}
+{"i": 2, "agent": "classifieur", "kind": "llm_reply", "attempt": 0, "raw": "{\"family\": \"mono\", \"hypotheses\": [\"caesar\", \"affine\", \"substitution\"], \"reason\": \"IC 0.0773 is near 0.078.\"}"}
+{"i": 3, "agent": "classifieur", "kind": "decision", "family": "mono", "hypotheses": ["caesar", "affine", "substitution", "vigenere", "beaufort", "autokey"], "reason": "IC 0.0773 is near 0.078."}
+{"i": 4, "agent": "cryptanalyste", "kind": "llm_reply", "attempt": 0, "raw": "{\"calls\": [{\"tool\": \"chi2_cesar\", \"args\": {}}]}"}
+{"i": 5, "agent": "cryptanalyste", "kind": "tool_call", "tool": "chi2_cesar", "args": {}, "result": {"cipher": "caesar", "key": 3, "score": -4.059, "preview": "POTHETIQUEETABSURDEDELEIBNITZNAVAITPASCONTRIBUEALESENDEPOUIL"}}
+{"i": 6, "agent": "cryptanalyste", "kind": "decision", "adopt": "chi2_cesar", "ran": ["chi2_cesar"]}
+{"i": 7, "agent": "linguiste", "kind": "tool_call", "tool": "score_quadrigrammes", "args": {"text": "POTHETIQUEETABSURDEDELEIBNITZNAVAITPASCONTRIBUEALESENDEPOUIL..."}, "result": {"score": -4.059}}
+{"i": 8, "agent": "linguiste", "kind": "llm_reply", "attempt": 0, "raw": "{\"plausible\": true, \"reason\": \"contains real French words and grammar structure\"}"}
+{"i": 9, "agent": "linguiste", "kind": "decision", "plausible": true, "score": -4.059, "rule_agrees": true}
+{"i": 10, "agent": "orchestrateur", "kind": "iteration", "n": 1, "cipher": "caesar", "score": -4.059, "plausible": true}
+{"i": 11, "agent": "orchestrateur", "kind": "end", "status": "solved", "iterations": 1, "llm_calls": 3, "fallbacks": 0}

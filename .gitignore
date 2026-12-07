@@ -1,0 +1,53 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+minisign.key
+
+# local tooling / assistant workspace (not part of the deliverable)
+.claude/
+CLAUDE.md
+context/
+contexts/
+docs/BRIEF.md
+docs/CURRENT.md
+docs/DECISIONS.md
+docs/roadmap.json
+docs/MAP.html
+
+# logs, caches, local data
+logs/
+logs_pull.txt
+traces/last_run.jsonl
+data/raw/
+data/cache/
+models/
+*.safetensors
+*.pt
+*.bin
+*.onnx
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+docs/fiche_depot_texte.md
+docs/rapport.html

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vigenere_squad = ["prompts/*.md"]
+
+[project]
+name = "vigenere-squad"
+version = "0.1.0"
+description = "Multi-agent system that cracks classical ciphers with deterministic tools"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pydantic", "requests", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

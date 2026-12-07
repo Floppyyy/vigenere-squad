@@ -1,0 +1,31 @@
+{"i": 0, "agent": "classifieur", "kind": "tool_call", "tool": "indice_coincidence", "args": {}, "result": {"n": 2000, "ic": 0.0415}}
+{"i": 1, "agent": "classifieur", "kind": "tool_call", "tool": "frequences", "args": {}, "result": {"top_letters_percent": [["I", 7.1], ["M", 5.8], ["E", 5.7], ["W", 5.5], ["V", 4.8], ["G", 4.5]]}}
+{"i": 2, "agent": "classifieur", "kind": "llm_reply", "attempt": 0, "raw": "{\"family\": \"poly\", \"hypotheses\": [\"vigenere\", \"beaufort\", \"autokey\"], \"reason\": \"IC 0.0415 is far below 0.078.\"}"}
+{"i": 3, "agent": "classifieur", "kind": "decision", "family": "poly", "hypotheses": ["vigenere", "beaufort", "autokey", "caesar", "affine", "substitution"], "reason": "IC 0.0415 is far below 0.078."}
+{"i": 4, "agent": "cryptanalyste", "kind": "llm_reply", "attempt": 0, "raw": "{\"calls\": [{\"tool\": \"attaque_vigenere\", \"args\": {}}]}"}
+{"i": 5, "agent": "cryptanalyste", "kind": "tool_call", "tool": "attaque_vigenere", "args": {}, "result": {"cipher": "vigenere", "key": "E", "score": -7.728, "preview": "HERABKDNFFGPOARRSXAFCRCCRDDUHLERDUVPBABOTDDNCPAAIAERCRCQPSRM"}}
+{"i": 6, "agent": "cryptanalyste", "kind": "decision", "adopt": "attaque_vigenere", "ran": ["attaque_vigenere"]}
+{"i": 7, "agent": "linguiste", "kind": "tool_call", "tool": "score_quadrigrammes", "args": {"text": "HERABKDNFFGPOARRSXAFCRCCRDDUHLERDUVPBABOTDDNCPAAIAERCRCQPSRM..."}, "result": {"score": -7.728}}
+{"i": 8, "agent": "linguiste", "kind": "llm_reply", "attempt": 0, "raw": "{\"plausible\": false, \"reason\": \"score below -7 indicates random or wrongly decrypted text\"}"}
+{"i": 9, "agent": "linguiste", "kind": "decision", "plausible": false, "score": -7.728, "rule_agrees": true}
+{"i": 10, "agent": "orchestrateur", "kind": "iteration", "n": 1, "cipher": "vigenere", "score": -7.728, "plausible": false}
+{"i": 11, "agent": "cryptanalyste", "kind": "llm_reply", "attempt": 0, "raw": "{\"calls\": [{\"tool\": \"kasiski\", \"args\": {\"ciphertext\": \"input_ciphertext\"}}, {\"tool\": \"friedman\", \"args\": {\"ciphertext\": \"input_ciphertext\"}}]}"}
+{"i": 12, "agent": "cryptanalyste", "kind": "violation", "tool": "kasiski", "reason": "bad arguments: ToolBox.kasiski() got an unexpected keyword argument 'ciphertext'"}
+{"i": 13, "agent": "cryptanalyste", "kind": "violation", "tool": "friedman", "reason": "bad arguments: ToolBox.friedman() got an unexpected keyword argument 'ciphertext'"}
+{"i": 14, "agent": "cryptanalyste", "kind": "fallback", "reason": "no valid attack planned; running first untried hypothesis"}
+{"i": 15, "agent": "cryptanalyste", "kind": "tool_call", "tool": "attaque_beaufort", "args": {}, "result": {"cipher": "beaufort", "key": "Z", "score": -7.816, "preview": "OREVULSIQQPGHVEEDYVQTETTESSBOKRESBAGUVUHCSSITGVVNVRETETFGDEJ"}}
+{"i": 16, "agent": "cryptanalyste", "kind": "decision", "adopt": "attaque_beaufort", "ran": ["attaque_beaufort"]}
+{"i": 17, "agent": "linguiste", "kind": "tool_call", "tool": "score_quadrigrammes", "args": {"text": "OREVULSIQQPGHVEEDYVQTETTESSBOKRESBAGUVUHCSSITGVVNVRETETFGDEJ..."}, "result": {"score": -7.816}}
+{"i": 18, "agent": "linguiste", "kind": "llm_reply", "attempt": 0, "raw": "{\"plausible\": false, \"reason\": \"score is below -7, indicating random or wrongly decrypted text\"}"}
+{"i": 19, "agent": "linguiste", "kind": "decision", "plausible": false, "score": -7.816, "rule_agrees": true}
+{"i": 20, "agent": "orchestrateur", "kind": "iteration", "n": 2, "cipher": "beaufort", "score": -7.816, "plausible": false}
+{"i": 21, "agent": "cryptanalyste", "kind": "llm_reply", "attempt": 0, "raw": "{\"calls\": [{\"tool\": \"kasiski\", \"args\": {\"ciphertext\": \"input ciphertext\", \"hypotheses\": \"autokey,caesar,affine,substitution\"}}]}"}
+{"i": 22, "agent": "cryptanalyste", "kind": "violation", "tool": "kasiski", "reason": "bad arguments: ToolBox.kasiski() got an unexpected keyword argument 'ciphertext'"}
+{"i": 23, "agent": "cryptanalyste", "kind": "fallback", "reason": "no valid attack planned; running first untried hypothesis"}
+{"i": 24, "agent": "cryptanalyste", "kind": "tool_call", "tool": "attaque_autokey", "args": {}, "result": {"cipher": "autokey", "key": "STVMKAPKFP", "score": -3.952, "preview": "TPASVOSHEURESMAHEUAPPROUVADELATETEETCAUSEDONCACESMESSIEURSDE"}}
+{"i": 25, "agent": "cryptanalyste", "kind": "decision", "adopt": "attaque_autokey", "ran": ["attaque_autokey"]}
+{"i": 26, "agent": "linguiste", "kind": "tool_call", "tool": "score_quadrigrammes", "args": {"text": "TPASVOSHEURESMAHEUAPPROUVADELATETEETCAUSEDONCACESMESSIEURSDE..."}, "result": {"score": -3.952}}
+{"i": 27, "agent": "linguiste", "kind": "llm_reply", "attempt": 0, "raw": "{\"plausible\": true, \"reason\": \"The input data appears to be a real French sentence, likely from a formal or official text.\"}"}
+{"i": 28, "agent": "linguiste", "kind": "decision", "plausible": true, "score": -3.952, "rule_agrees": true}
+{"i": 29, "agent": "orchestrateur", "kind": "iteration", "n": 3, "cipher": "autokey", "score": -3.952, "plausible": true}
+{"i": 30, "agent": "orchestrateur", "kind": "end", "status": "solved", "iterations": 3, "llm_calls": 7, "fallbacks": 2}

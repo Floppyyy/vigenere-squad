@@ -1,0 +1,14 @@
+# Declared parameters of the experiment (read by evaluate.py)
+seed: 42
+corpus_seed: 42
+temperature: 0.2          # LLM sampling temperature (variability measured over repetitions)
+context_tokens: 4096
+repetitions: 3
+runtime: ollama 0.40.21
+models:
+  small: "llama3.2:3b"    # 8 GB class
+  second: "qwen3:4b"      # second model, different size/family
+  ci: "qwen3:0.6b"        # tiny model for make reproduce-small
+llm_subset:               # LLM configs run on this stratified subset of the corpus
+  lengths: [150, 600, 2000]
+  replicate_suffix: "-0"

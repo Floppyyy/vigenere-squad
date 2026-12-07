@@ -1,0 +1,8 @@
+{
+  "title": "Vigenere-Squad: a multi-agent team that breaks classical ciphers with deterministic tools",
+  "upload_type": "software",
+  "description": "Multi-agent system (classifier, cryptanalyst, linguist, pedagogue) that identifies and breaks Caesar, affine, Vigenere, autokey, Beaufort and substitution ciphers using deterministic tools; ablation with two local LLMs; fully reproducible.",
+  "creators": [{"name": "KIM, Byungchan"}],
+  "license": "MIT",
+  "keywords": ["cryptanalysis", "classical ciphers", "multi-agent", "LLM agents", "reproducibility"]
+}

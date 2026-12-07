@@ -1,0 +1,46 @@
+name: ci
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+jobs:
+  test-and-small-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: gitleaks/gitleaks-action@v2
+        env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install -e ".[dev]"
+      - name: Fetch public-domain texts (hash-verified)
+        run: python data/fetch_texts.py
+      - run: python data/generer_corpus.py --seed 42 --check
+      - name: Unit tests, coverage >= 70% on tools
+        run: PYTHONPATH=src python -m pytest -q --cov=src/vigenere_squad/tools --cov-fail-under=70
+      - name: Install Ollama and the tiny CI model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /dev/null 2>&1 &) ; sleep 8
+          ollama pull qwen3:0.6b
+      - name: reproduce-small
+        run: make reproduce-small
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metrics
+          path: |
+            results/small/metrics.json
+            results/small/ENVIRONMENT.json
+  pages:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test-and-small-eval
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write, contents: read}
+    environment: {name: github-pages}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - uses: actions/deploy-pages@v4

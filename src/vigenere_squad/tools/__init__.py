@@ -1,0 +1,1 @@
+"""Deterministic toolbox: all cryptography and statistics live here, never in the LLM."""

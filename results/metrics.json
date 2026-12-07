@@ -1,0 +1,451 @@
+{
+ "meta": {
+  "corpus_sha256": "4385294fae81cc351f254d43a92cadbc4273aa378967a4b53bf833c7d4814c33",
+  "reps": 3,
+  "temperature": 0.2,
+  "small": false,
+  "llm_subset_size": 18,
+  "baseline_size": 180,
+  "generated_unix": 1796646079,
+  "environment": {
+   "python": "3.14.3",
+   "platform": "Windows-11-10.0.26200-SP0",
+   "machine": "AMD64",
+   "packages": {
+    "numpy": "2.5.5",
+    "pydantic": "2.14.4",
+    "requests": "2.34.2"
+   },
+   "ollama_models": {
+    "qwen3:4b": "359d7dd4bcdab3d8",
+    "llama3.2:3b": "a80c4f17acd55265"
+   },
+   "ollama_version": "0.40.21",
+   "ram_gb": 15.8
+  }
+ },
+ "configs": {
+  "baseline": {
+   "n_runs": 540,
+   "repetitions": 3,
+   "exact_success_mean": 0.8352,
+   "exact_success_std": 0.0114,
+   "by_cipher": {
+    "affine": 1,
+    "autokey": 0.9667,
+    "beaufort": 0.7667,
+    "caesar": 1,
+    "substitution": 0.5111,
+    "vigenere": 0.7667
+   },
+   "by_length": {
+    "80": 0.5667,
+    "150": 0.6556,
+    "300": 0.9,
+    "600": 1,
+    "1000": 0.9222,
+    "2000": 0.9667
+   },
+   "by_cipher_length": {
+    "affine": {
+     "80": 1,
+     "150": 1,
+     "300": 1,
+     "600": 1,
+     "1000": 1,
+     "2000": 1
+    },
+    "autokey": {
+     "80": 0.8,
+     "150": 1,
+     "300": 1,
+     "600": 1,
+     "1000": 1,
+     "2000": 1
+    },
+    "beaufort": {
+     "80": 0.2,
+     "150": 0.4,
+     "300": 1,
+     "600": 1,
+     "1000": 1,
+     "2000": 1
+    },
+    "caesar": {
+     "80": 1,
+     "150": 1,
+     "300": 1,
+     "600": 1,
+     "1000": 1,
+     "2000": 1
+    },
+    "substitution": {
+     "80": 0.2,
+     "150": 0.1333,
+     "300": 0.4,
+     "600": 1,
+     "1000": 0.5333,
+     "2000": 0.8
+    },
+    "vigenere": {
+     "80": 0.2,
+     "150": 0.4,
+     "300": 1,
+     "600": 1,
+     "1000": 1,
+     "2000": 1
+    }
+   },
+   "min_length_for_90pct": {
+    "affine": 80,
+    "autokey": 150,
+    "beaufort": 300,
+    "caesar": 80,
+    "substitution": null,
+    "vigenere": 300
+   },
+   "cipher_identified_rate": 0.9796,
+   "char_accuracy_mean": 0.9602,
+   "iterations_mean": 2.006,
+   "seconds_mean": 2.214,
+   "llm_calls_mean": 0,
+   "fallbacks_total": 0,
+   "violations_total": 0,
+   "peak_python_mem_mb_max": 0.14
+  },
+  "baseline_on_llm_subset": {
+   "n_runs": 54,
+   "repetitions": 3,
+   "exact_success_mean": 0.9444,
+   "exact_success_std": 0.0,
+   "by_cipher": {
+    "affine": 1,
+    "autokey": 1,
+    "beaufort": 1,
+    "caesar": 1,
+    "substitution": 0.6667,
+    "vigenere": 1
+   },
+   "by_length": {
+    "150": 0.8333,
+    "600": 1,
+    "2000": 1
+   },
+   "by_cipher_length": {
+    "affine": {
+     "150": 1,
+     "600": 1,
+     "2000": 1
+    },
+    "autokey": {
+     "150": 1,
+     "600": 1,
+     "2000": 1
+    },
+    "beaufort": {
+     "150": 1,
+     "600": 1,
+     "2000": 1
+    },
+    "caesar": {
+     "150": 1,
+     "600": 1,
+     "2000": 1
+    },
+    "substitution": {
+     "150": 0,
+     "600": 1,
+     "2000": 1
+    },
+    "vigenere": {
+     "150": 1,
+     "600": 1,
+     "2000": 1
+    }
+   },
+   "min_length_for_90pct": {
+    "affine": 150,
+    "autokey": 150,
+    "beaufort": 150,
+    "caesar": 150,
+    "substitution": 600,
+    "vigenere": 150
+   },
+   "cipher_identified_rate": 1,
+   "char_accuracy_mean": 0.9806,
+   "iterations_mean": 2,
+   "seconds_mean": 2.253,
+   "llm_calls_mean": 0,
+   "fallbacks_total": 0,
+   "violations_total": 0,
+   "peak_python_mem_mb_max": 0.14
+  },
+  "llama3.2:3b": {
+   "n_runs": 54,
+   "repetitions": 3,
+   "exact_success_mean": 0.6852,
+   "exact_success_std": 0.0524,
+   "by_cipher": {
+    "affine": 0.7778,
+    "autokey": 0.6667,
+    "beaufort": 1,
+    "caesar": 0.6667,
+    "substitution": 0,
+    "vigenere": 1
+   },
+   "by_length": {
+    "150": 0.5556,
+    "600": 0.7222,
+    "2000": 0.7778
+   },
+   "by_cipher_length": {
+    "affine": {
+     "150": 0.6667,
+     "600": 1,
+     "2000": 0.6667
+    },
+    "autokey": {
+     "150": 0.6667,
+     "600": 0.3333,
+     "2000": 1
+    },
+    "beaufort": {
+     "150": 1,
+     "600": 1,
+     "2000": 1
+    },
+    "caesar": {
+     "150": 0,
+     "600": 1,
+     "2000": 1
+    },
+    "substitution": {
+     "150": 0,
+     "600": 0,
+     "2000": 0
+    },
+    "vigenere": {
+     "150": 1,
+     "600": 1,
+     "2000": 1
+    }
+   },
+   "min_length_for_90pct": {
+    "affine": null,
+    "autokey": 2000,
+    "beaufort": 150,
+    "caesar": 600,
+    "substitution": null,
+    "vigenere": 150
+   },
+   "cipher_identified_rate": 0.6852,
+   "char_accuracy_mean": 0.7486,
+   "iterations_mean": 2.37,
+   "seconds_mean": 58.697,
+   "llm_calls_mean": 5.74,
+   "fallbacks_total": 36,
+   "violations_total": 18,
+   "peak_python_mem_mb_max": 0.57
+  },
+  "qwen3:4b": {
+   "n_runs": 54,
+   "repetitions": 3,
+   "exact_success_mean": 0.9444,
+   "exact_success_std": 0.0,
+   "by_cipher": {
+    "affine": 1,
+    "autokey": 1,
+    "beaufort": 1,
+    "caesar": 1,
+    "substitution": 0.6667,
+    "vigenere": 1
+   },
+   "by_length": {
+    "150": 0.8333,
+    "600": 1,
+    "2000": 1
+   },
+   "by_cipher_length": {
+    "affine": {
+     "150": 1,
+     "600": 1,
+     "2000": 1
+    },
+    "autokey": {
+     "150": 1,
+     "600": 1,
+     "2000": 1
+    },
+    "beaufort": {
+     "150": 1,
+     "600": 1,
+     "2000": 1
+    },
+    "caesar": {
+     "150": 1,
+     "600": 1,
+     "2000": 1
+    },
+    "substitution": {
+     "150": 0,
+     "600": 1,
+     "2000": 1
+    },
+    "vigenere": {
+     "150": 1,
+     "600": 1,
+     "2000": 1
+    }
+   },
+   "min_length_for_90pct": {
+    "affine": 150,
+    "autokey": 150,
+    "beaufort": 150,
+    "caesar": 150,
+    "substitution": 600,
+    "vigenere": 150
+   },
+   "cipher_identified_rate": 1,
+   "char_accuracy_mean": 0.9806,
+   "iterations_mean": 2,
+   "seconds_mean": 179.215,
+   "llm_calls_mean": 9.11,
+   "fallbacks_total": 216,
+   "violations_total": 0,
+   "peak_python_mem_mb_max": 0.19
+  }
+ },
+ "extras": {
+  "autokey_vs_vigenere": {
+   "vigenere": {
+    "mean_column_ic_at_true_key_length": 0.0772,
+    "mean_global_ic": 0.0442,
+    "kasiski_true_length_in_top3_rate": 0.9,
+    "periodic_attack_success_rate": 1,
+    "n": 60
+   },
+   "autokey": {
+    "mean_column_ic_at_true_key_length": 0.0414,
+    "mean_global_ic": 0.041,
+    "kasiski_true_length_in_top3_rate": 0.25,
+    "periodic_attack_success_rate": 0,
+    "n": 60
+   }
+  },
+  "shannon": {
+   "samples_per_cell": 30,
+   "curve": {
+    "3": {
+     "20": 0.0,
+     "30": 0.0,
+     "40": 0.0,
+     "60": 0.067,
+     "80": 0.267,
+     "100": 0.6,
+     "150": 0.767,
+     "200": 0.833,
+     "300": 1.0,
+     "450": 1.0,
+     "700": 1.0
+    },
+    "4": {
+     "20": 0.0,
+     "30": 0.0,
+     "40": 0.067,
+     "60": 0.067,
+     "80": 0.467,
+     "100": 0.433,
+     "150": 0.5,
+     "200": 0.9,
+     "300": 0.833,
+     "450": 1.0,
+     "700": 1.0
+    },
+    "5": {
+     "20": 0.0,
+     "30": 0.033,
+     "40": 0.033,
+     "60": 0.1,
+     "80": 0.3,
+     "100": 0.333,
+     "150": 0.733,
+     "200": 0.9,
+     "300": 0.833,
+     "450": 1.0,
+     "700": 1.0
+    },
+    "6": {
+     "20": 0.0,
+     "30": 0.0,
+     "40": 0.0,
+     "60": 0.067,
+     "80": 0.233,
+     "100": 0.233,
+     "150": 0.867,
+     "200": 0.933,
+     "300": 1.0,
+     "450": 1.0,
+     "700": 1.0
+    },
+    "8": {
+     "20": 0.0,
+     "30": 0.0,
+     "40": 0.0,
+     "60": 0.033,
+     "80": 0.1,
+     "100": 0.367,
+     "150": 0.567,
+     "200": 0.567,
+     "300": 0.867,
+     "450": 0.967,
+     "700": 1.0
+    },
+    "10": {
+     "20": 0.0,
+     "30": 0.0,
+     "40": 0.0,
+     "60": 0.0,
+     "80": 0.067,
+     "100": 0.167,
+     "150": 0.433,
+     "200": 0.667,
+     "300": 0.7,
+     "450": 0.967,
+     "700": 1.0
+    },
+    "12": {
+     "20": 0.0,
+     "30": 0.0,
+     "40": 0.0,
+     "60": 0.0,
+     "80": 0.0,
+     "100": 0.0,
+     "150": 0.3,
+     "200": 0.367,
+     "300": 0.7,
+     "450": 0.967,
+     "700": 0.967
+    }
+   },
+   "min_length_90pct": {
+    "3": 300,
+    "4": 200,
+    "5": 200,
+    "6": 200,
+    "8": 450,
+    "10": 450,
+    "12": 450
+   },
+   "unicity_distance": {
+    "3": 4.4,
+    "4": 5.9,
+    "5": 7.3,
+    "6": 8.8,
+    "8": 11.7,
+    "10": 14.7,
+    "12": 17.6
+   },
+   "assumed_french_entropy_bits_per_letter": 1.5
+  }
+ }
+}
