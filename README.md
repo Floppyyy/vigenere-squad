@@ -1,6 +1,8 @@
 # Vigenere-Squad
 
 [![CI](https://github.com/Floppyyy/vigenere-squad/actions/workflows/ci.yml/badge.svg)](https://github.com/Floppyyy/vigenere-squad/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24953656.svg)](https://doi.org/10.5281/zenodo.24953656)
+
 License: MIT.
 
 A team of four LLM agents (**Classifier, Cryptanalyst, Linguist, Pedagogue**) plus an orchestrator that identifies and breaks
