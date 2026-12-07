@@ -4,7 +4,7 @@
 
 ## Public key
 Key ID: `977E299BE200D526`  
-Public key: `U0wm1QDimyl+l6/XgeEy2m+xBKseFd8p/+Wkk6Mh3/OO+vGP2K370+uB`  
+The public key itself is the second line of `minisign.pub` (repository root).  
 Note: this key pair uses the minisign2 format; minisign 0.12 and earlier cannot verify it (use a current minisign release).
 The same public key is in `minisign.pub` at the repository root.
 
